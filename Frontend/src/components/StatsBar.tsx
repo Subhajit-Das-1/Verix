@@ -7,13 +7,18 @@ interface StatsBarProps {
 
 export default function StatsBar({ messages }: StatsBarProps) {
   const total = messages.length;
-  const highRisk = messages.filter(
+  const analyzedMessages = messages.filter((m) => m.analysis !== null && m.analysis !== undefined);
+  const totalAnalyzed = analyzedMessages.length;
+  
+  const highRisk = analyzedMessages.filter(
     (m) => m.analysis.misinfoRisk === 'High' || m.analysis.fearSignal === 'High'
   ).length;
-  const highPct = total > 0 ? Math.round((highRisk / total) * 100) : 0;
+  
+  const highPct = totalAnalyzed > 0 ? Math.round((highRisk / totalAnalyzed) * 100) : 0;
+  
   const avgScore =
-    total > 0
-      ? Math.round(messages.reduce((sum, m) => sum + m.analysis.riskScore, 0) / total)
+    totalAnalyzed > 0
+      ? Math.round(analyzedMessages.reduce((sum, m) => sum + m.analysis.riskScore, 0) / totalAnalyzed)
       : 0;
 
   const cards = [

@@ -20,7 +20,7 @@ async def analyze_message(text: str) -> Dict[str, Any]:
             "misinformation_risk": "High",
             "claim_type": "Prediction",
             "political_bias": "Unclear",
-            "risk_score": 85.5,
+            "risk_score": 0.855,
             "explanation": "High risk terminology detected indicating potential offline harm."
         }
     elif is_med_risk:
@@ -29,7 +29,7 @@ async def analyze_message(text: str) -> Dict[str, Any]:
             "misinformation_risk": "Medium",
             "claim_type": "Unverified Claim",
             "political_bias": "Pro-TMC" if "tmc" in text_lower else "Pro-BJP" if "bjp" in text_lower else "Neutral",
-            "risk_score": 45.0,
+            "risk_score": 0.45,
             "explanation": "Text contains politically sensitive or unverified language."
         }
     else:
@@ -38,6 +38,6 @@ async def analyze_message(text: str) -> Dict[str, Any]:
             "misinformation_risk": "Low",
             "claim_type": "Opinion",
             "political_bias": "Neutral",
-            "risk_score": 10.0,
+            "risk_score": 0.10,
             "explanation": "No significant risk patterns detected."
         }

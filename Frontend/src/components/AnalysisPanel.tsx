@@ -27,6 +27,19 @@ export default function AnalysisPanel({ message }: AnalysisPanelProps) {
 
   const { analysis, sender, text, timestamp } = message;
 
+  if (!analysis) {
+    return (
+      <div className="flex-1 flex items-center justify-center text-text-muted text-sm p-8">
+        <div className="text-center space-y-3 animate-pulse">
+          <div className="w-14 h-14 rounded-2xl bg-surface-3 flex items-center justify-center mx-auto">
+             <div className="w-6 h-6 border-2 border-brand-base border-t-transparent rounded-full animate-spin"></div>
+          </div>
+          <p className="font-medium">Processing Risk Intelligence Data...</p>
+        </div>
+      </div>
+    );
+  }
+
   const progressColor =
     analysis.riskScore >= 70
       ? 'bg-risk-high'
@@ -70,13 +83,13 @@ export default function AnalysisPanel({ message }: AnalysisPanelProps) {
                   ? 'text-risk-medium'
                   : 'text-risk-low'
             }`}>
-              {analysis.riskScore}
+              {Math.round(analysis.riskScore)}
             </span>
           </div>
           <div className={`w-full h-2.5 rounded-full ${progressTrack}`}>
             <div
               className={`h-full rounded-full ${progressColor} transition-all duration-700 ease-out`}
-              style={{ width: `${analysis.riskScore}%` }}
+              style={{ width: `${Math.round(analysis.riskScore)}%` }}
             />
           </div>
         </div>

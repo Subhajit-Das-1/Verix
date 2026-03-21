@@ -13,6 +13,7 @@ class MessagePayload(BaseModel):
     text: str
 
 class ChatMessage(BaseModel):
+    id: str
     sender: str
     text: str
     analysis: Optional[AnalysisResult] = None

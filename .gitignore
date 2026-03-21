@@ -36,3 +36,36 @@ desktop.ini
 # ─── Node (Frontend) ─────────────────────
 node_modules/
 .next/
+dist/
+build/
+Frontend/dist/
+Frontend/node_modules/
+.eslintcache
+
+# ─── Environment Variables ───────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ─── Deep Learning Models & Data ─────────
+# HuggingFace cached models (downloaded ~1.1GB)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+checkpoints/
+Backend/checkpoints/
+Backend/model/checkpoints/
+Backend/model/runs/
+.cache/
+.huggingface/
+datasets/
+Backend/model/data/*.json
+
+# ─── SQLite Databases ────────────────────
+*.sqlite3
+*.db
+Backend/*.db

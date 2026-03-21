@@ -2,10 +2,11 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime, timezone
 import json
+import uuid
 
 from schemas import MessagePayload, ChatMessage, AnalysisResult
 from websocket_manager import manager
-from model import analyze_message
+from mock_model import analyze_message
 
 app = FastAPI(title="Verix Backend", description="Real-time AI Risk Intelligence System")
 
@@ -44,8 +45,12 @@ async def chat_endpoint(websocket: WebSocket, room_id: str, user_id: str):
             # Get timestamp in ISO 8601
             timestamp = datetime.now(timezone.utc).isoformat()
             
+            # Generate stable ID for this message
+            msg_id = str(uuid.uuid4())
+            
             # 1. Broadast raw message immediately (Event 1)
             raw_message = ChatMessage(
+                id=msg_id,
                 sender=user_id,
                 text=text_content,
                 analysis=None, # Null implies awaiting analysis
@@ -59,6 +64,7 @@ async def chat_endpoint(websocket: WebSocket, room_id: str, user_id: str):
             
             # 3. Broadcast updated message with analysis (Event 2)
             enriched_message = ChatMessage(
+                id=msg_id,
                 sender=user_id,
                 text=text_content,
                 analysis=AnalysisResult(**analysis_dict),
