@@ -22,6 +22,28 @@
   --color-risk-low-bg: rgba(34, 197, 94, 0.12);
 }
 
+/* Light mode — yellow/green palette */
+.light {
+  --color-surface-0: #f8f9f0;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f3f4e8;
+  --color-surface-3: #eaecdb;
+  --color-surface-4: #dfe1cf;
+  --color-border: #d0d4b8;
+  --color-border-light: #b8bd9c;
+  --color-text-primary: #1a1e0a;
+  --color-text-secondary: #4a5223;
+  --color-text-muted: #7c8455;
+  --color-accent: #b8960c;
+  --color-accent-light: #d4a90e;
+  --color-risk-high: #dc2626;
+  --color-risk-high-bg: rgba(220, 38, 38, 0.10);
+  --color-risk-medium: #d97706;
+  --color-risk-medium-bg: rgba(217, 119, 6, 0.10);
+  --color-risk-low: #16a34a;
+  --color-risk-low-bg: rgba(22, 163, 74, 0.10);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

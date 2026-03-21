@@ -1,6 +1,9 @@
-import { Shield, Activity, Zap } from 'lucide-react';
+import { Shield, Activity, Zap, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar() {
+  const { theme, toggle } = useTheme();
+
   return (
     <nav className="flex items-center justify-between px-6 py-3 border-b border-border bg-surface-1/80 backdrop-blur-md sticky top-0 z-50">
       {/* Left — Brand */}
@@ -18,8 +21,8 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Right — Status */}
-      <div className="flex items-center gap-4">
+      {/* Right — Status + Theme Toggle */}
+      <div className="flex items-center gap-3">
         <div className="flex items-center gap-1.5 text-xs text-text-secondary">
           <Activity className="w-3.5 h-3.5 text-risk-low animate-pulse" />
           <span>Live</span>
@@ -28,6 +31,14 @@ export default function Navbar() {
           <Zap className="w-3.5 h-3.5 text-accent-light" />
           <span>AI Engine Active</span>
         </div>
+        <button
+          id="theme-toggle"
+          onClick={toggle}
+          className="w-9 h-9 rounded-lg bg-surface-3 border border-border flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-border-light transition-colors cursor-pointer"
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
       </div>
     </nav>
   );
