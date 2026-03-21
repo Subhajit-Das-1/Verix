@@ -1,0 +1,38 @@
+# ─── Python ───────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ─── Virtual Environment ─────────────────
+env/
+venv/
+.venv/
+Backend/env/
+
+# ─── Model Weights & Checkpoints ─────────
+# HuggingFace cached models (downloaded ~1.1GB)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+checkpoints/
+Backend/checkpoints/
+
+# ─── IDE ──────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── OS ───────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Node (Frontend) ─────────────────────
+node_modules/
+.next/

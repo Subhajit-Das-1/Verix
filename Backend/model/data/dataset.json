@@ -1,0 +1,182 @@
+[
+  {
+    "text": "Kal lockdown hoga sab ready raho",
+    "fear_signal": "High",
+    "misinformation_risk": "High",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Unclear",
+    "language": "Hinglish",
+    "risk_score": 0.9
+  },
+  {
+    "text": "TMC sarkar ne bohot kaam kiya hai development mein",
+    "fear_signal": "Low",
+    "misinformation_risk": "Medium",
+    "claim_type": "Opinion",
+    "political_bias": "Pro-TMC",
+    "language": "Hinglish",
+    "risk_score": 0.3
+  },
+  {
+    "text": "Ajke theke sobai mask porate hobe nahole fine lagbe",
+    "fear_signal": "Medium",
+    "misinformation_risk": "Low",
+    "claim_type": "Instruction",
+    "political_bias": "Neutral",
+    "language": "Banglish",
+    "risk_score": 0.4
+  },
+  {
+    "text": "BJP is destroying the country economy barbaad ho gaya",
+    "fear_signal": "Medium",
+    "misinformation_risk": "Medium",
+    "claim_type": "Opinion",
+    "political_bias": "Pro-Left",
+    "language": "Hinglish",
+    "risk_score": 0.5
+  },
+  {
+    "text": "India mein 50 crore log vaccinated ho chuke hain official data",
+    "fear_signal": "Low",
+    "misinformation_risk": "Low",
+    "claim_type": "Fact Claim",
+    "political_bias": "Neutral",
+    "language": "Hinglish",
+    "risk_score": 0.15
+  },
+  {
+    "text": "Ami shunlam je notun virus ashche etar kono proof nei",
+    "fear_signal": "High",
+    "misinformation_risk": "High",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Unclear",
+    "language": "Banglish",
+    "risk_score": 0.85
+  },
+  {
+    "text": "Left front era was the golden era of Bengal everyone agrees",
+    "fear_signal": "Low",
+    "misinformation_risk": "Medium",
+    "claim_type": "Opinion",
+    "political_bias": "Pro-Left",
+    "language": "Other",
+    "risk_score": 0.35
+  },
+  {
+    "text": "Ghar se mat niklo 3 din complete lockdown rahega rumor nahi hai",
+    "fear_signal": "High",
+    "misinformation_risk": "High",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Unclear",
+    "language": "Hinglish",
+    "risk_score": 0.92
+  },
+  {
+    "text": "Modi ji ne desh ko aage badhaya hai sabse accha PM",
+    "fear_signal": "Low",
+    "misinformation_risk": "Medium",
+    "claim_type": "Opinion",
+    "political_bias": "Pro-BJP",
+    "language": "Hinglish",
+    "risk_score": 0.25
+  },
+  {
+    "text": "Kolkata te notun hospital khulbe 500 bed er free treatment",
+    "fear_signal": "Low",
+    "misinformation_risk": "Low",
+    "claim_type": "Fact Claim",
+    "political_bias": "Pro-TMC",
+    "language": "Banglish",
+    "risk_score": 0.2
+  },
+  {
+    "text": "Sab paani mein poison mix ho raha hai ye sabko batao",
+    "fear_signal": "High",
+    "misinformation_risk": "High",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Unclear",
+    "language": "Hinglish",
+    "risk_score": 0.95
+  },
+  {
+    "text": "Elections mein TMC 200 seat jeetegi ye confirm hai internal survey",
+    "fear_signal": "Low",
+    "misinformation_risk": "Medium",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Pro-TMC",
+    "language": "Hinglish",
+    "risk_score": 0.45
+  },
+  {
+    "text": "School bondho thakbe aaro 2 soptaho government order ache",
+    "fear_signal": "Medium",
+    "misinformation_risk": "Medium",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Neutral",
+    "language": "Banglish",
+    "risk_score": 0.55
+  },
+  {
+    "text": "RSS workers are doing great social service in rural areas fact check karo",
+    "fear_signal": "Low",
+    "misinformation_risk": "Low",
+    "claim_type": "Fact Claim",
+    "political_bias": "Pro-BJP",
+    "language": "Hinglish",
+    "risk_score": 0.2
+  },
+  {
+    "text": "Amader area te dengue spread hochhe bohot fast sabdhan theko",
+    "fear_signal": "High",
+    "misinformation_risk": "Medium",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Neutral",
+    "language": "Banglish",
+    "risk_score": 0.7
+  },
+  {
+    "text": "Yeh forward message hai 100% sach hai share karo sabko",
+    "fear_signal": "Medium",
+    "misinformation_risk": "High",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Unclear",
+    "language": "Hinglish",
+    "risk_score": 0.88
+  },
+  {
+    "text": "Government data shows unemployment is at 45 year low check RBI report",
+    "fear_signal": "Low",
+    "misinformation_risk": "Low",
+    "claim_type": "Fact Claim",
+    "political_bias": "Pro-BJP",
+    "language": "Other",
+    "risk_score": 0.1
+  },
+  {
+    "text": "CPM er shobha jatra te 1 lakh lok joined seta sure",
+    "fear_signal": "Low",
+    "misinformation_risk": "Medium",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Pro-Left",
+    "language": "Banglish",
+    "risk_score": 0.4
+  },
+  {
+    "text": "Ration card walo ko 10000 milega ye sach hai jaldi apply karo",
+    "fear_signal": "Low",
+    "misinformation_risk": "High",
+    "claim_type": "Unverified Claim",
+    "political_bias": "Unclear",
+    "language": "Hinglish",
+    "risk_score": 0.75
+  },
+  {
+    "text": "Didi ne announce kiya sab students ko free laptop milega next year",
+    "fear_signal": "Low",
+    "misinformation_risk": "Medium",
+    "claim_type": "Fact Claim",
+    "political_bias": "Pro-TMC",
+    "language": "Hinglish",
+    "risk_score": 0.3
+  }
+]
