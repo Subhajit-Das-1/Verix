@@ -1,6 +1,6 @@
 export type RiskLevel = 'Low' | 'Medium' | 'High';
-export type ClaimType = 'Opinion' | 'Fact' | 'Unverified Claim' | 'Satire' | 'Prediction';
-export type PoliticalBias = 'Pro-TMC' | 'Pro-BJP' | 'Neutral' | 'Unclear';
+export type ClaimType = 'Opinion' | 'Fact' | 'Fact Claim' | 'Unverified Claim' | 'Satire' | 'Prediction' | 'Threat' | 'Call to Action' | 'Hate Speech' | 'Rumor' | 'Conspiracy' | 'Statement' | 'Chatter' | 'Question';
+export type PoliticalBias = 'Pro-TMC' | 'Anti-TMC' | 'Pro-BJP' | 'Anti-BJP' | 'Pro-AAP' | 'Anti-Establishment' | 'Neutral' | 'Unclear';
 
 export interface Analysis {
   fearSignal: RiskLevel;

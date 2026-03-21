@@ -77,7 +77,7 @@ export default function MessageBubble({ message, isSelected, onClick }: MessageB
                 : 'bg-risk-low/15 text-risk-low'
           }`}
         >
-          Risk {analysis.riskScore}%
+          Risk {Math.round(analysis.riskScore)}%
         </span>
         {analysis.politicalBias !== 'Neutral' && (
           <span className="text-[10px] font-medium text-text-muted px-1.5 py-0.5 rounded bg-surface-3">

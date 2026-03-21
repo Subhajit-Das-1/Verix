@@ -1,150 +1,141 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import type { Message, Analysis } from './types';
+import { useState, useCallback, useEffect } from 'react';
+import { Users } from 'lucide-react';
+import type { Message } from './types';
 import Navbar from './components/Navbar';
 import StatsBar from './components/StatsBar';
-import ChatInputPanel from './components/ChatInputPanel';
-import ChatStream from './components/ChatStream';
 import AnalysisPanel from './components/AnalysisPanel';
+import UserChat from './components/UserChat';
 
 export default function App() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [isConnected, setIsConnected] = useState(false);
-  
-  // Extract user ID from URL path (e.g., /user1). Default to 'guest' if root.
-  const path = window.location.pathname.slice(1);
-  const userId = path ? path : 'guest';
-  
-  const ws = useRef<WebSocket | null>(null);
+  const [messagesByUser, setMessagesByUser] = useState<Record<string, Message[]>>({});
+  // Store selected message per user so switching tabs also switches the analysis
+  const [selectedByUser, setSelectedByUser] = useState<Record<string, Message | null>>({});
+
+  const [activeUser, setActiveUser] = useState<string>(() => {
+    const path = window.location.pathname.slice(1);
+    return path ? path : 'user1';
+  });
 
   useEffect(() => {
-    // Connect to global chat room as the specific user
-    const socket = new WebSocket(`ws://127.0.0.1:8000/ws/chat/global/${userId}`);
-    ws.current = socket;
-
-    socket.onopen = () => {
-      setIsConnected(true);
+    const handlePopState = () => {
+      const path = window.location.pathname.slice(1);
+      setActiveUser(path ? path : 'user1');
     };
-
-    socket.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      
-      // Adapt Python snake_case to React camelCase
-      let reactAnalysis: Analysis | undefined = undefined;
-      
-      if (data.analysis) {
-        reactAnalysis = {
-          fearSignal: data.analysis.fear_signal,
-          misinfoRisk: data.analysis.misinformation_risk,
-          claimType: data.analysis.claim_type,
-          politicalBias: data.analysis.political_bias,
-          riskScore: data.analysis.risk_score * 100, // if backend yields 0-1, scale to 0-100
-          explanations: data.analysis.explanation ? [data.analysis.explanation] : [],
-          correctiveInfo: [] // backend doesn't provide this currently, keeping it empty array
-        };
-      }
-
-      const parsedMessage: Message = {
-        id: data.id,
-        sender: data.sender,
-        text: data.text,
-        timestamp: new Date(data.timestamp).toLocaleTimeString('en-US', {
-            hour: 'numeric',
-            minute: '2-digit',
-            hour12: true,
-        }),
-        analysis: reactAnalysis as any // Use as any or leave undefined if null
-      };
-      
-      if (!reactAnalysis) {
-          // It's a raw unanalyzed message — wait for analysis
-          // We cast undefined as any to bypass strict type here temporarily
-          parsedMessage.analysis = undefined as any;
-      }
-
-      setMessages((prev) => {
-        // If message already exists (from initial raw broadcast), replace it with the analyzed one
-        const existingIdx = prev.findIndex(m => m.id === parsedMessage.id);
-        if (existingIdx !== -1) {
-          const newMessages = [...prev];
-          newMessages[existingIdx] = parsedMessage;
-          return newMessages;
-        }
-        
-        // Otherwise append new message
-        return [...prev, parsedMessage];
-      });
-
-      // Auto-select if it's new
-      setSelectedId((currentSelected) => currentSelected === null ? parsedMessage.id : currentSelected);
-    };
-
-    socket.onclose = () => {
-      console.log("WebSocket connection closed.");
-      setIsConnected(false);
-    };
-
-    return () => {
-      socket.close();
-    };
-  }, [userId]);
-
-  const handleSubmit = useCallback((text: string) => {
-    if (ws.current && ws.current.readyState === WebSocket.OPEN) {
-      ws.current.send(JSON.stringify({ text }));
-      // Do NOT setMessages locally — the server will echo the broadcast immediately
-    } else {
-      console.error("WebSocket is not connected.");
-    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const selectedMessage = messages.find((m) => m.id === selectedId) ?? null;
+  // The currently displayed selected message is the one for the active user
+  const selectedMessage = selectedByUser[activeUser] ?? null;
+
+  const handleSelectMessage = useCallback((userId: string, msg: Message) => {
+    setSelectedByUser(prev => ({
+      ...prev,
+      [userId]: msg
+    }));
+  }, []);
+
+  const handleMessagesUpdate = useCallback((userId: string, messages: Message[]) => {
+    setMessagesByUser(prev => ({
+      ...prev,
+      [userId]: messages
+    }));
+    
+    // Always auto-select the latest message that has analysis,
+    // so the analytics panel updates live as new messages arrive
+    setSelectedByUser(prev => {
+      // Find the latest message with completed analysis
+      const latestAnalyzed = [...messages].reverse().find(m => m.analysis !== undefined && m.analysis !== null);
+      if (latestAnalyzed) {
+        return { ...prev, [userId]: latestAnalyzed };
+      }
+      // If no analyzed messages yet, pick the latest message
+      if (messages.length > 0) {
+        return { ...prev, [userId]: messages[messages.length - 1] };
+      }
+      return prev;
+    });
+  }, []);
+
+  const defaultUsers = [
+    { id: 'user1', name: 'User 1', avatar: 'U1' },
+    { id: 'user2', name: 'User 2', avatar: 'U2' },
+  ];
+
+  // If someone goes to /user3, we still want to render them in the sidebar
+  const users = defaultUsers.some(u => u.id === activeUser) 
+    ? defaultUsers 
+    : [...defaultUsers, { id: activeUser, name: `User ${activeUser.replace('user', '')}`, avatar: activeUser.slice(0, 2).toUpperCase() }];
+
+  const activeUsersToRender = Array.from(new Set(users.map(u => u.id)));
+  
+  // The stats bar should reflect the currently active chat tab
+  const currentMessages = messagesByUser[activeUser] || [];
 
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-surface-0">
       <Navbar />
-      <StatsBar messages={messages} />
+      <StatsBar messages={currentMessages} />
 
-      {/* Split View */}
+      {/* Main Layout: 3 Columns - Sidebar / Chat / Analysis */}
       <div className="flex-1 flex min-h-0 mx-6 mb-6 gap-4">
-        {/* LEFT — Chat */}
-        <div className="w-[45%] flex flex-col rounded-2xl bg-surface-1 border border-border overflow-hidden">
-          <div className="px-4 py-3 border-b border-border flex justify-between items-center">
-            <div>
-              <h2 className="text-sm font-bold text-text-primary">Live Chat Feed</h2>
-              <p className="text-[11px] text-text-muted">
-                {messages.length} message{messages.length !== 1 ? 's' : ''}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  {isConnected ? (
-                      <>
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                      </>
-                  ) : (
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                  )}
-                </span>
-                <span className="text-xs font-mono text-text-muted border border-border px-2 py-1 rounded bg-surface-base">
-                  Logged in as <span className="text-brand-base font-bold">{userId}</span>
-                </span>
-            </div>
+        
+        {/* LEFT COLUMN — WhatsApp-style Sidebar */}
+        <div className="w-64 flex flex-col rounded-2xl bg-surface-1 border border-border overflow-hidden shrink-0">
+          <div className="px-5 py-4 border-b border-border bg-surface-2 flex items-center gap-2">
+            <Users className="w-5 h-5 text-accent" />
+            <h2 className="text-sm font-bold text-text-primary">Accounts</h2>
           </div>
-          <ChatStream
-            messages={messages}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-          />
-          <ChatInputPanel onSubmit={handleSubmit} />
+          <div className="flex-1 overflow-y-auto p-2 space-y-1">
+            {users.map((u) => (
+              <button
+                key={u.id}
+                onClick={() => {
+                  window.history.pushState({}, '', `/${u.id}`);
+                  setActiveUser(u.id);
+                }}
+                className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left transition-all ${
+                  activeUser === u.id 
+                    ? 'bg-accent/10 border border-accent/20 text-accent cursor-default' 
+                    : 'hover:bg-surface-2 text-text-secondary border border-transparent'
+                }`}
+              >
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
+                  activeUser === u.id ? 'bg-accent text-white' : 'bg-surface-base text-text-muted'
+                }`}>
+                  {u.avatar}
+                </div>
+                <div className="flex-1 overflow-hidden">
+                  <h3 className={`text-sm font-semibold ${activeUser === u.id ? 'text-text-primary' : 'text-text-secondary'}`}>
+                    {u.name}
+                  </h3>
+                  <p className="text-[11px] text-text-muted truncate">
+                    Click to match {u.name}'s chat
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* RIGHT — Analysis */}
-        <div className="flex-1 flex flex-col rounded-2xl bg-surface-1 border border-border overflow-hidden">
-          <div className="px-5 py-3 border-b border-border">
+        {/* MIDDLE COLUMN — The Chat Interface for Active User */}
+        {/* We keep all mounted but hide the inactive ones to maintain the WebSocket connection */}
+        {activeUsersToRender.map((userId) => (
+          <div key={userId} className={`flex-1 flex min-w-0 ${activeUser === userId ? '' : 'hidden'}`}>
+            <UserChat 
+              userId={userId} 
+              selectedId={(selectedByUser[userId])?.id ?? null} 
+              onSelectMessage={(msg) => handleSelectMessage(userId, msg)} 
+              onMessagesUpdate={(messages) => handleMessagesUpdate(userId, messages)}
+            />
+          </div>
+        ))}
+
+        {/* RIGHT COLUMN — Analysis for Active User */}
+        <div className="w-[350px] flex flex-col rounded-2xl bg-surface-1 border border-border overflow-hidden shrink-0">
+          <div className="px-5 py-4 border-b border-border bg-surface-2">
             <h2 className="text-sm font-bold text-text-primary">Risk Analysis</h2>
-            <p className="text-[11px] text-text-muted">
+            <p className="text-[11px] text-text-muted mt-1">
               {selectedMessage
                 ? `Analyzing message from ${selectedMessage.sender}`
                 : 'Select a message to begin'}
@@ -156,3 +147,4 @@ export default function App() {
     </div>
   );
 }
+
