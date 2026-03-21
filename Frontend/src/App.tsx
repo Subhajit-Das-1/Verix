@@ -15,10 +15,10 @@ function App() {
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+        <div className="text-center font-bold text-3xl bg-blue-100 text-blue-900 p-4 rounded-xl shadow-lg my-6">
+          <h1>Tailwind CSS is Working!</h1>
+          <p className="text-sm font-normal text-blue-700 mt-2">
+            Edit <code className="bg-blue-200 px-2 py-1 rounded">src/App.tsx</code> and save to test HMR
           </p>
         </div>
         <button
