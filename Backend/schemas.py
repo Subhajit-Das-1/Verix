@@ -8,6 +8,7 @@ class AnalysisResult(BaseModel):
     political_bias: str
     risk_score: float
     explanation: str
+    is_hate_speech: bool = False
 
 class MessagePayload(BaseModel):
     text: str

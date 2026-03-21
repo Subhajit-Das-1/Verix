@@ -6,7 +6,39 @@ import uuid
 
 from schemas import MessagePayload, ChatMessage, AnalysisResult
 from websocket_manager import manager
-from mock_model import analyze_message
+from mock_model import analyze_message as mock_analyze
+
+import asyncio
+import os
+import sys
+
+# Attempt to load the trained hate model
+try:
+    from hate_model.inference import HatePredictor
+    checkpoint_path = os.path.join(os.path.dirname(__file__), "hate_model", "checkpoints", "best_model")
+    if os.path.exists(checkpoint_path):
+        hate_predictor = HatePredictor(checkpoint_path)
+        print(f"✅ Successfully loaded {checkpoint_path}")
+    else:
+        print(f"⚠️ Weights not found at {checkpoint_path}")
+        hate_predictor = None
+except ImportError:
+    print("⚠️ Could not import HatePredictor")
+    hate_predictor = None
+
+async def analyze_message(text: str) -> dict:
+    # Get the base mocked analysis
+    result = await mock_analyze(text)
+    
+    # Try injecting real Hate Speech prediction
+    if hate_predictor:
+        loop = asyncio.get_event_loop()
+        is_hate = await loop.run_in_executor(None, hate_predictor.predict, text)
+        result["is_hate_speech"] = is_hate
+    else:
+        result["is_hate_speech"] = False
+        
+    return result
 
 app = FastAPI(title="Verix Backend", description="Real-time AI Risk Intelligence System")
 
