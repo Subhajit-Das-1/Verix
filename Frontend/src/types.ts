@@ -1,6 +1,6 @@
 export type RiskLevel = 'Low' | 'Medium' | 'High';
-export type ClaimType = 'Opinion' | 'Fact' | 'Fact Claim' | 'Unverified Claim' | 'Satire' | 'Prediction' | 'Threat' | 'Call to Action' | 'Hate Speech' | 'Rumor' | 'Conspiracy' | 'Statement' | 'Chatter' | 'Question';
-export type PoliticalBias = 'Pro-TMC' | 'Anti-TMC' | 'Pro-BJP' | 'Anti-BJP' | 'Pro-AAP' | 'Anti-Establishment' | 'Neutral' | 'Unclear';
+export type ClaimType = string; // Backend sends varied types: Opinion, Fact Claim, Threat, Call to Action, etc.
+export type PoliticalBias = string; // Backend sends: Pro-TMC, Pro-BJP, Anti-BJP, Anti-TMC, Neutral, Unclear, etc.
 
 export interface Analysis {
   fearSignal: RiskLevel;
@@ -10,6 +10,7 @@ export interface Analysis {
   politicalBias: PoliticalBias;
   explanations: string[];
   correctiveInfo: string[];
+  isHateSpeech: boolean;
 }
 
 export interface Message {
@@ -17,5 +18,5 @@ export interface Message {
   sender: string;
   text: string;
   timestamp: string;
-  analysis: Analysis;
+  analysis: Analysis | null; // null = still analyzing
 }

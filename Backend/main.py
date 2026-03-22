@@ -35,6 +35,8 @@ async def analyze_message(text: str) -> dict:
         loop = asyncio.get_event_loop()
         is_hate = await loop.run_in_executor(None, hate_predictor.predict, text)
         result["is_hate_speech"] = is_hate
+        if is_hate:
+            result["explanation"].append("Hate speech detected by trained ML classifier.")
     else:
         result["is_hate_speech"] = False
         

@@ -228,5 +228,28 @@ async def analyze_message(text: str) -> Dict[str, Any]:
         "claim_type": claim_type,
         "political_bias": political_bias,
         "risk_score": round(composite, 4),
-        "explanation": " ".join(explanations),
+        "explanation": explanations,
+        "corrective_info": _build_corrective_info(
+            fear_signal, misinfo_risk, communal_n, threat_n, political_n
+        ),
     }
+
+
+def _build_corrective_info(
+    fear: str, misinfo: str, communal_n: int, threat_n: int, political_n: int
+) -> list[str]:
+    """Generate corrective context hints for risky messages."""
+    info: list[str] = []
+    if misinfo == "High" or fear == "High":
+        info.append("No official confirmation found for this claim.")
+        if communal_n >= 1:
+            info.append("Communal framing of civic issues is a known disinformation pattern.")
+        if threat_n >= 1:
+            info.append("Threatening language detected — consider flagging for moderation.")
+        if political_n >= 1:
+            info.append("Political claims should be verified against official sources.")
+        info.append("This appears to be an unverified or misleading statement.")
+    elif misinfo == "Medium":
+        info.append("This claim could not be independently verified.")
+    return info
+

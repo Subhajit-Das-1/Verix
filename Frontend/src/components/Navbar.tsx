@@ -1,8 +1,22 @@
-import { Shield, Activity, Zap, Sun, Moon } from 'lucide-react';
+import { Shield, Activity, Zap, Sun, Moon, Wifi, WifiOff } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import type { WSStatus } from '../services/api';
 
-export default function Navbar() {
+interface NavbarProps {
+  wsStatus: WSStatus;
+}
+
+export default function Navbar({ wsStatus }: NavbarProps) {
   const { theme, toggle } = useTheme();
+
+  const statusConfig: Record<WSStatus, { icon: typeof Wifi; label: string; color: string }> = {
+    connected: { icon: Wifi, label: 'Live', color: 'text-risk-low' },
+    connecting: { icon: Activity, label: 'Connecting...', color: 'text-risk-medium' },
+    disconnected: { icon: WifiOff, label: 'Demo Mode', color: 'text-text-muted' },
+  };
+
+  const status = statusConfig[wsStatus];
+  const StatusIcon = status.icon;
 
   return (
     <nav className="flex items-center justify-between px-6 py-3 border-b border-border bg-surface-1/80 backdrop-blur-md sticky top-0 z-50">
@@ -23,13 +37,13 @@ export default function Navbar() {
 
       {/* Right — Status + Theme Toggle */}
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1.5 text-xs text-text-secondary">
-          <Activity className="w-3.5 h-3.5 text-risk-low animate-pulse" />
-          <span>Live</span>
+        <div className={`flex items-center gap-1.5 text-xs ${status.color}`}>
+          <StatusIcon className={`w-3.5 h-3.5 ${wsStatus === 'connected' ? 'animate-pulse' : ''}`} />
+          <span>{status.label}</span>
         </div>
         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-3 text-xs text-text-secondary">
           <Zap className="w-3.5 h-3.5 text-accent-light" />
-          <span>AI Engine Active</span>
+          <span>AI Engine {wsStatus === 'connected' ? 'Active' : 'Mock'}</span>
         </div>
         <button
           id="theme-toggle"

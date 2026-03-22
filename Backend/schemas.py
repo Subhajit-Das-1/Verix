@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, List
 
 class AnalysisResult(BaseModel):
     fear_signal: str
@@ -7,7 +7,8 @@ class AnalysisResult(BaseModel):
     claim_type: str
     political_bias: str
     risk_score: float
-    explanation: str
+    explanation: List[str]
+    corrective_info: List[str] = []
     is_hate_speech: bool = False
 
 class MessagePayload(BaseModel):
